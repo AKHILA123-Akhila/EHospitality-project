@@ -1,0 +1,31 @@
+<h2>Patient Registration</h2>
+<form method="post">
+  {% csrf_token %}
+
+  <div>
+    <label for="id_name">Name</label><br>
+    {{ form.name }}
+  </div>
+
+  <div>
+    <label for="id_dob">Date of Birth</label><br>
+    {{ form.dob }}
+  </div>
+
+  <div>
+    <label for="id_gender">Gender</label><br>
+    {{ form.gender }}
+  </div>
+
+  <div>
+    <label for="id_phone">Phone</label><br>
+    {{ form.phone }}
+  </div>
+
+  <div>
+    <label for="id_address">Address</label><br>
+    {{ form.address }}
+  </div>
+
+  <button type="submit">Register</button>
+</form>

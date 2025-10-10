@@ -1,0 +1,16 @@
+<h2>Add Multiple Users</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ formset.management_form }}
+  <table>
+    {% for form in formset %}
+      <tr>
+        <td>{{ form.as_p }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <button type="submit">Save All</button>
+</form>
+
+<a href="{% url 'view_users' %}">← Back to User List</a>

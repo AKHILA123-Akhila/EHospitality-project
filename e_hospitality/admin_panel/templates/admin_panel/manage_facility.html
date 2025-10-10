@@ -1,0 +1,59 @@
+<h2>Add New Facility</h2>
+<form method="post">
+  {% csrf_token %}
+  <label>Name:</label>
+  <input type="text" name="new_name"><br>
+
+  <label>Department:</label>
+  <input type="text" name="new_department"><br>
+
+  <label>Location:</label>
+  <input type="text" name="new_location"><br>
+
+  <button type="submit" name="action" value="add">Add Facility</button>
+</form>
+
+<h3>Facility List</h3>
+<form method="post">
+  {% csrf_token %}
+  <table border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>Select</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Location</th>
+        <th>Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for facility in page_obj %}
+        <tr>
+          <td><input type="checkbox" name="delete_ids" value="{{ facility.id }}"></td>
+          <td>{{ facility.name }}</td>
+          <td>{{ facility.department }}</td>
+          <td>{{ facility.location }}</td>
+          <td><a href="{% url 'edit_facility' facility.id %}">Edit</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5">No facilities found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button type="submit" name="action" value="delete">Delete Selected</button>
+</form>
+
+<!-- Pagination Controls -->
+<div class="pagination">
+  {% if page_obj.has_previous %}
+    <a href="?page=1">First</a>
+    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+    <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+  {% endif %}
+</div>
